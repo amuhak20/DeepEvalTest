@@ -8,7 +8,7 @@ def test_correctness():
         criteria="Determine if the 'actual output' is correct based on the 'expected output'.",
         evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.EXPECTED_OUTPUT],
         threshold=0.5,
-        model="gpt-6-luna"
+        model="gpt-4o-mini"
     )
     test_case = LLMTestCase(
         input="I have a persistent cough and fever. Should I be worried?",

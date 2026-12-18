@@ -25,7 +25,7 @@ def test_case_agent():
         retrieval_context=["AC: password must be 8-50 chars, alphanum + symbol"]
     )
     assert_test(case, [
-        AnswerRelevancyMetric(threshold=0.8, model="gpt-6-luna"),
-        FaithfulnessMetric(threshold=0.7, model="gpt-6-luna", include_reason=True)
+        AnswerRelevancyMetric(threshold=0.8, model="gpt-4o-mini"),
+        FaithfulnessMetric(threshold=0.7, model="gpt-4o-mini", include_reason=True)
     ]
     )
