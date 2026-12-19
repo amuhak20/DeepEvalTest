@@ -1,7 +1,16 @@
+import os
+from openai import OpenAI
+
+
 class TestCaseAgent:
+    def __init__(self):
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
     def run(self, prompt):
-        return (
-            "1. Password shorter than 8 characters; "
-            "2. Password longer than 30 characters; "
-            "3. Password containing unsupported characters"
+        response = self.client.responses.create(
+            model="gpt-4.1-mini",
+            instructions="Generate concise, accurate test cases.",
+            input=prompt,
+            temperature=0,
         )
+        return response.output_text
