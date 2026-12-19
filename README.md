@@ -43,6 +43,8 @@ $deepeval view
 - `AnswerRelevancyMetric` to judge whether the generated test cases address the prompt.
 - `FaithfulnessMetric` to check whether the generated test cases are supported by the retrieval context.
 
+The `TestCaseAgent` implementation is kept in `test_case_agent_impl.py` and imported by `test_case_agent.py`.
+
 `test_example.py` uses `GEval` with a correctness criterion and expected output.
 
 These metrics use `gpt-4o-mini` as the LLM judge.

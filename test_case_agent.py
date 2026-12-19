@@ -1,15 +1,7 @@
 from deepeval import assert_test
 from deepeval.test_case import LLMTestCase
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
-
-
-class TestCaseAgent:
-    def run(self, prompt):
-        return (
-            "1. Password shorter than 8 characters; "
-            "2. Password longer than 50 characters; "
-            "3. Password containing unsupported characters"
-        )
+from test_case_agent_impl import TestCaseAgent
 
 
 my_agent = TestCaseAgent()
