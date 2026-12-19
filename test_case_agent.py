@@ -4,17 +4,17 @@ from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
 from test_case_agent_impl import TestCaseAgent
 
 
-my_agent = TestCaseAgent()
+tc_agent = TestCaseAgent()
 
 
 def test_case_agent():
-    output = my_agent.run(
-        prompt="Generate 3 negative test cases for: login form, max 50 char password"
+    output = tc_agent.run(
+        prompt="Generate 3 negative test cases for: login form, max 30 char password"
     )
     test_case = LLMTestCase(
-        input="login form, minimum 8 chars and max 50 char password",
+        input="login form, minimum 8 chars and max 30 char password",
         actual_output=output,
-        retrieval_context=["AC: password must be 8-50 chars, alphanum + symbol"]
+        retrieval_context=["AC: password must be 8-30 chars, alphanumerical + symbol and should not contain unsupported characters"],
     )
     assert_test(test_case, [
         AnswerRelevancyMetric(threshold=0.8, model="gpt-4o-mini"),
