@@ -29,9 +29,12 @@ Never commit `.env.local` or add API keys to source files. Both `.env` and
 
 ## Run the tests
 
-```powershell
-.\venv\Scripts\pytest.exe -q
-```
+$deepeval test run test_case_agent.py
+
+## Check results in Confident AI
+
+$deepeval login
+$deepeval view
 
 ## Evaluations
 
