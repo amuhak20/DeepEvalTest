@@ -9,19 +9,21 @@ Create and activate a virtual environment on Windows PowerShell:
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-python -m pip install deepeval pytest
+python -m pip install -r requirements.txt
 ```
 
-Set your OpenAI API key for the current PowerShell session:
+Set your OpenAI and Anthropic API keys for the current PowerShell session:
 
 ```powershell
 $env:OPENAI_API_KEY = "your-api-key"
+$env:ANTHROPIC_API_KEY = "your-api-key"
 ```
 
 Alternatively, create a `.env.local` file in the project root:
 
 ```env
 OPENAI_API_KEY=your-api-key
+ANTHROPIC_API_KEY=your-api-key
 ```
 
 Never commit `.env.local` or add API keys to source files. Both `.env` and
