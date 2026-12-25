@@ -4,7 +4,7 @@ from deepeval import evaluate
 
 context=["A man with blond-hair, and a brown shirt drinking out of a public water fountain."]
 
-actual_output="A blond drinking water in public."
+actual_output="A blond drinking  in public."
 
 test_case = LLMTestCase (
     input = "what was the blond doing?",

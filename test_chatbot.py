@@ -1,17 +1,21 @@
 import pytest
-from deepeval import assert_test
-from deepeval.test_case import LLMTestCase
+import os
+from deepeval import evaluate
+from deepeval.test_case import ConversationalTestCase, LLMTestCase, Turn
 from deepeval.metrics import (
     AnswerRelevancyMetric,
     FaithfulnessMetric,
     HallucinationMetric,
     ContextualPrecisionMetric,
     ContextualRecallMetric,
-    
+    ConversationCompletenessMetric,
 )
-from chatbot import answer, POLICIES
+from chatbot import answer
+
 
 JUDGE = "gpt-4o-mini"  # OpenAI model DeepEval uses to score the outputs
+
+
 
 TEST_QUESTIONS = [
     {
@@ -47,4 +51,26 @@ def test_chatbot_response_quality(case):
         ContextualPrecisionMetric(threshold=0.7, model=JUDGE),
         ContextualRecallMetric(threshold=0.7, model=JUDGE),
     ]
-    assert_test(test_case, metrics)
+    result = evaluate(test_cases=[test_case], metrics=metrics)
+    assert result.test_results[0].success
+
+
+def test_chatbot_conversation_completeness():
+    turns = []
+
+    for case in TEST_QUESTIONS:
+        response = answer(case["question"])
+        turns.append(Turn(role="user", content=case["question"]))
+        turns.append(
+            Turn(
+                role="assistant",
+                content=response["answer"],
+                retrieval_context=response["retrieval_context"],
+            )
+        )
+
+    test_case = ConversationalTestCase(turns=turns)
+    metric = ConversationCompletenessMetric(threshold=0.7, model=JUDGE)
+    result = evaluate(test_cases=[test_case], metrics=[metric])
+
+    assert result.test_results[0].success
